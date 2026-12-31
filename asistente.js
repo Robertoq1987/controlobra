@@ -56,6 +56,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function el(tag, clase, texto){ var n = document.createElement(tag); if(clase) n.className = clase; if(texto) n.textContent = texto; return n; }
+  function mide(n, d){ if(window.coMide) window.coMide(n, d); } // sin datos personales
   function wa(texto){ return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto); }
   function enlace(clase, texto, url, fuera){ var a = el('a', clase, texto); a.href = url; if(fuera){ a.target = '_blank'; a.rel = 'noopener noreferrer'; } return a; }
 
@@ -139,7 +140,7 @@
       b.disabled = true; b.textContent = 'Enviando...';
       var envio = JSON.parse(JSON.stringify(datos)); envio.sitio = tr.value;
       var corte = window.AbortController ? new AbortController() : null, reloj = setTimeout(function(){ if(corte) corte.abort(); }, 20000);
-      var sigue = function(que){ clearTimeout(reloj); if(este !== turno) return; digo(datos.nombre); paso(que); };
+      var sigue = function(que){ clearTimeout(reloj); if(que === gracias) mide('generate_lead', { tipo: 'ayuda', perfil: datos.quien, necesita: datos.necesita, cuando: datos.cuando }); if(este !== turno) return; digo(datos.nombre); paso(que); };
       fetch(REGISTRO, { method: 'POST', body: JSON.stringify(envio), signal: corte ? corte.signal : undefined }).then(function(r){ return r.json(); })
       .then(function(r){ sigue(r.ok ? gracias : resumen); }, function(){ sigue(resumen); });
     };
@@ -150,24 +151,26 @@
     r.push('Perfil: ' + datos.quien, 'Necesito: ' + datos.necesita, 'Para cuándo: ' + datos.cuando); if(datos.caso) r.push('Mi caso: ' + datos.caso);
     return r.join('\n');
   }
+  // Botón y no enlace: así la dirección, que lleva datos de la persona, no llega a Google Analytics
+  function botonWa(t){ var b = el('button', 'co-si', t); b.type = 'button'; b.onclick = function(){ mide('contacto_whatsapp', { origen: 'chat, ' + t }); window.open(mensaje(), '_blank', 'noopener'); }; pie.appendChild(b); }
   function mensaje(){ return wa('Hola, vengo de la página de ControlObra y necesito ayuda con mi obra o empresa.\n\n' + lineas()); }
   function gracias(){
     camino = camino.slice(-1); // ya se envió: no tiene caso regresar al formulario
     dice('Listo, ' + datos.nombre + '. Recibimos tus datos. El Ing. Roberto Quiñonez te escribe por WhatsApp.');
     dice('Si quieres adelantar, mándale un mensaje o un audio con tu caso.');
-    pie.appendChild(enlace('co-si', 'Escribirle por WhatsApp', mensaje(), true));
+    botonWa('Escribirle por WhatsApp');
   }
   // Sin hoja conectada, o si no se pudo confirmar el envío
   function resumen(){
     dice('Este es tu resumen:\n\n' + lineas());
     dice('Falta un paso. Presiona el botón, se abre WhatsApp con el mensaje escrito y ahí lo mandas. Te contesta el Ing. Roberto Quiñonez; si prefieres, explícale tu caso con un audio.');
-    pie.appendChild(enlace('co-si', 'Enviar por WhatsApp', mensaje(), true));
+    botonWa('Enviar por WhatsApp');
   }
 
   // ---------- Abrir y cerrar ----------
   function barra(){ var m = document.querySelector('.mobile-bar'); raiz.style.setProperty('--co-barra', (m && getComputedStyle(m).display !== 'none' ? m.offsetHeight : 0) + 'px'); }
   function cierra(){ panel.hidden = true; abrir.hidden = false; abrir.setAttribute('aria-expanded', 'false'); abrir.focus(); }
-  abrir.onclick = function(){ panel.hidden = false; abrir.hidden = true; abrir.setAttribute('aria-expanded', 'true'); if(!camino.length) reinicia(); var p = pie.querySelector('button,a,input'); if(p) p.focus({ preventScroll: true }); };
+  abrir.onclick = function(){ panel.hidden = false; abrir.hidden = true; abrir.setAttribute('aria-expanded', 'true'); mide('chat_abierto'); if(!camino.length) reinicia(); var p = pie.querySelector('button,a,input'); if(p) p.focus({ preventScroll: true }); };
   cerrar.onclick = cierra; nuevo.onclick = reinicia;
   panel.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ e.stopPropagation(); cierra(); } });
   barra(); window.addEventListener('resize', barra);

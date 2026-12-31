@@ -23,7 +23,7 @@ window.addEventListener('load', function () {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catálogo de Productos | Catálogos CMIC, Formatos y Plantillas — ControlObra</title>
-<meta name="description" content="Todos los catálogos CMIC 2026, costos paramétricos, formatos de estimación y plantillas Excel para ingenieros civiles y arquitectos en México. Descarga inmediata.">
+<meta name="description" content="Todos los catálogos CMIC 2026, costos paramétricos, formatos de estimación y plantillas Excel para ingenieros civiles y arquitectos en México. Entrega digital.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://controlobra.mx/productos">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -35,7 +35,7 @@ window.addEventListener('load', function () {
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="ControlObra">
 <meta property="og:title" content="Catálogo de Productos — ControlObra">
-<meta property="og:description" content="Catálogos CMIC 2026, costos paramétricos, formatos de estimación y más. Descarga inmediata.">
+<meta property="og:description" content="Catálogos CMIC 2026, costos paramétricos, formatos de estimación y más. Entrega digital.">
 <meta property="og:url" content="https://controlobra.mx/productos">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ControlObra","item":"https://controlobra.mx/"},{"@type":"ListItem","position":2,"name":"Productos","item":"https://controlobra.mx/productos"}]}</script>
 <noscript></noscript>
@@ -251,7 +251,7 @@ a.pthumb{display:block;cursor:pointer}
   <div class="wrap">
     <h1>Catálogo de productos</h1>
     <div class="trust-mini">
-      <div class="tm-item"><span class="tm-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><span><span class="tm-strong">Descarga inmediata</span><span class="tm-desc">Al instante de pagar</span></span></div>
+      <div class="tm-item"><span class="tm-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><span><span class="tm-strong">Entrega digital</span><span class="tm-desc">Al confirmar tu pago</span></span></div>
       <div class="tm-item"><span class="tm-ico"><svg class="icon"><use href="#i-shield"/></svg></span><span><span class="tm-strong">Garantía de satisfacción</span><span class="tm-desc">O te devolvemos tu dinero</span></span></div>
       <div class="tm-item"><span class="tm-ico"><svg class="icon"><use href="#i-chat"/></svg></span><span><span class="tm-strong">Soporte por WhatsApp</span><span class="tm-desc">Respuesta el mismo día</span></span></div>
     </div>
@@ -331,7 +331,7 @@ function quickFilter(cat){
   <div class="cd-foot">
     <div class="cd-total"><span class="cd-total-label">Total</span><span class="cd-total-val" id="cartTotal">$0 MXN</span></div>
     <button class="btn-checkout" onclick="checkoutWA()"><svg><use href="#wa-g"/></svg>Pedir por WhatsApp</button>
-    <p class="cd-note">Te compartimos el número de tarjeta, tú depositas, nos envías el comprobante y te mandamos tus archivos.</p>
+    <p class="cd-note">Te compartimos los datos de la cuenta, tú depositas, nos envías el comprobante y te mandamos tus archivos por WhatsApp o por el medio que nos indiques.</p>
   </div>
 </div>
 
@@ -352,11 +352,11 @@ function quickFilter(cat){
 'use strict';
 
 var PRODUCTS = [
-  {id:1,name:'Catálogos CMIC 2026',desc:'Paquete completo: vivienda, carreteras, costos horarios, salud e infraestructura educativa. Indispensable para licitaciones.',price:599,old:999,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogos-cmic-2026.png',url:'https://www.ingrobertoq.com/producto/catalogos-cmic-2024/',badge:'Más vendido',featured:true,ord:1},
+  {id:1,name:'Catálogos CMIC 2026',desc:'Paquete completo de 6 catálogos: vivienda, carreteras, costos horarios, salud, infraestructura educativa y cimentaciones profundas.',price:599,old:999,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogos-cmic-2026.png',url:'https://www.ingrobertoq.com/producto/catalogos-cmic-2024/',badge:'Más vendido',featured:true,ord:1},
   {id:2,name:'Costos Paramétricos de Obra (Varela)',desc:'Referencias de costos por m² para viviendas, departamentos, hoteles, naves industriales y más.',price:199,old:399,cat:'costos-parametricos',fmt:'PDF',img:'img/costos-parametricos.png',url:'https://www.ingrobertoq.com/producto/costos-parametricos-de-obra/',ord:2},
   {id:3,name:'Formato Estimación de Obra',desc:'Números generadores, croquis, cuerpo de estimación, reporte fotográfico y estado de cuenta.',price:99,old:149,cat:'plantillas-formatos',fmt:'Excel',img:'img/estimacion-obra.png',url:'https://www.ingrobertoq.com/producto/formato-estimacion-de-obra/',ord:3},
   {id:4,name:'Catálogo Vivienda 2026',desc:'Catálogo oficial CMIC para proyectos de vivienda. Costos directos actualizados 2026.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-vivienda-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-vivienda/',ord:4},
-  {id:5,name:'Catálogo Costos Horarios 2026',desc:'Precios horarios de maquinaria y equipo para presupuestos. Datos oficiales CMIC 2026.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-costos-horarios-maquinaria-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-costos-horarios/',ord:5},
+  {id:5,name:'Catálogo Costos Horarios 2026',desc:'Costos horarios de maquinaria y equipo para presupuestos. Datos oficiales CMIC 2026.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-costos-horarios-maquinaria-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-costos-horarios/',ord:5},
   {id:6,name:'Catálogo Carreteras 2026',desc:'Costos directos para construcción y conservación de carreteras. Catálogo oficial CMIC.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-carreteras-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-carreteras/',ord:6},
   {id:7,name:'Catálogo Infraestructura Educativa 2026',desc:'Catálogo CMIC para proyectos de infraestructura educativa. Costos directos 2026.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-infraestructura-educativa-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-infraestructura-educativa/',ord:7},
   {id:8,name:'Catálogo Sector Salud 2026',desc:'Catálogo CMIC para proyectos del sector salud. Costos directos actualizados 2026.',price:199,old:249,cat:'catalogos-cmic',fmt:'PDF · Excel',img:'img/catalogo-cmic-sector-salud-2026.png',url:'https://www.ingrobertoq.com/producto/catalogo-sector-salud/',ord:8},
@@ -516,6 +516,7 @@ if(window.location.search.indexOf('cart=open') > -1){
 
 })();
 </script>
+<script src="medicion.js" defer></script>
 <script src="asistente.js" defer></script>
 </body>
 </html>

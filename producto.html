@@ -24,7 +24,7 @@ window.addEventListener('load', function () {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="meta-title">Catálogos CMIC 2026 — Costos Directos para Ingenieros | ControlObra</title>
-<meta name="description" id="meta-desc" content="Paquete completo de catálogos CMIC 2026: vivienda, carreteras, costos horarios, salud e infraestructura educativa. Descarga inmediata en PDF.">
+<meta name="description" id="meta-desc" content="Paquete completo de catálogos CMIC 2026: vivienda, carreteras, costos horarios, salud, infraestructura educativa y cimentaciones profundas. PDF y Excel.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" id="meta-canonical" href="https://controlobra.mx/producto">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -161,6 +161,7 @@ img{max-width:100%;display:block}
 .step:last-child{border-bottom:none}
 .step-num{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
 .step-body{flex:1}
+.step-title,.step-desc{display:block}
 .step-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
 .step-desc{font-size:13px;color:var(--ink-2);line-height:1.5}
 
@@ -236,8 +237,12 @@ img{max-width:100%;display:block}
 @keyframes wap{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .wa-btn-f svg{width:29px;height:29px;fill:#fff}
 
-/* STICKY BUY — desactivado */
-.sticky-buy{display:none!important}
+/* STICKY BUY — barra de compra, solo en celular */
+.sticky-buy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:300;align-items:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,22,40,.1)}
+.sb-price{display:flex;flex-direction:column;line-height:1.15}
+.sb-old{font-size:12.5px;color:#5c6b7c;text-decoration:line-through}
+.sb-now{font-size:21px;font-weight:800;color:var(--navy);white-space:nowrap}
+.sb-btn{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;cursor:pointer}
 
 /* MOB NAV BAR */
 .mob-nav-bar{position:fixed;top:60px;left:0;right:0;z-index:190;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:0;padding:0}
@@ -363,7 +368,7 @@ img{max-width:100%;display:block}
             Tengo una pregunta antes de comprar
           </a>
           <div class="trust-row">
-            <div class="tr-item"><span class="tr-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><span class="tr-label">Entrega inmediata</span><span class="tr-sub">Al instante de pagar</span></div>
+            <div class="tr-item"><span class="tr-ico"><svg class="icon"><use href="#i-bolt"/></svg></span><span class="tr-label">Entrega digital</span><span class="tr-sub">Al confirmar tu pago</span></div>
             <div class="tr-item"><span class="tr-ico"><svg class="icon"><use href="#i-shield"/></svg></span><span class="tr-label">Garantía</span><span class="tr-sub">O te devolvemos tu dinero</span></div>
             <div class="tr-item"><span class="tr-ico"><svg class="icon"><use href="#i-chat"/></svg></span><span class="tr-label">Soporte WA</span><span class="tr-sub">Mismo día</span></div>
           </div>
@@ -395,9 +400,9 @@ img{max-width:100%;display:block}
             <h2 class="db-title">¿Cómo comprar?</h2>
             <div class="steps">
               <div class="step"><span class="step-num">1</span><span class="step-body"><span class="step-title">Haz clic en "Comprar por WhatsApp"</span><span class="step-desc">Se abrirá una conversación de WhatsApp con nosotros.</span></span></div>
-              <div class="step"><span class="step-num">2</span><span class="step-body"><span class="step-title">Te compartimos el número de tarjeta</span><span class="step-desc">Te damos los datos para realizar tu depósito o transferencia.</span></span></div>
+              <div class="step"><span class="step-num">2</span><span class="step-body"><span class="step-title">Te compartimos los datos de la cuenta</span><span class="step-desc">Ahí mismo te los damos para hacer tu depósito o transferencia.</span></span></div>
               <div class="step"><span class="step-num">3</span><span class="step-body"><span class="step-title">Realizas el depósito y nos envías el comprobante</span><span class="step-desc">Puedes pagar con transferencia SPEI, depósito bancario o en OXXO.</span></span></div>
-              <div class="step"><span class="step-num">4</span><span class="step-body"><span class="step-title">Recibes tu archivo al instante</span><span class="step-desc">Te mandamos el enlace de descarga por WhatsApp o al correo que nos indiques.</span></span></div>
+              <div class="step"><span class="step-num">4</span><span class="step-body"><span class="step-title">Recibes tu archivo</span><span class="step-desc">Te lo mandamos por WhatsApp o por el medio que nos indiques.</span></span></div>
             </div>
           </div>
 
@@ -437,7 +442,7 @@ img{max-width:100%;display:block}
   <div class="cd-foot">
     <div class="cd-total"><span class="cd-total-label">Total</span><span class="cd-total-val" id="cartTotal">$0 MXN</span></div>
     <button class="btn-checkout" onclick="checkoutWA()"><svg><use href="#wa-g"/></svg>Pedir por WhatsApp</button>
-    <p class="cd-note">Te compartimos el número de tarjeta, tú depositas, nos envías el comprobante y te mandamos tus archivos.</p>
+    <p class="cd-note">Te compartimos los datos de la cuenta, tú depositas, nos envías el comprobante y te mandamos tus archivos por WhatsApp o por el medio que nos indiques.</p>
   </div>
 </div>
 
@@ -460,7 +465,7 @@ img{max-width:100%;display:block}
     <span class="sb-now">$<span id="stickPrice">599</span></span>
   </div>
   <button class="sb-btn" onclick="buyWA()">
-    <svg width="19" height="19" style="fill:currentColor;flex-shrink:0"><use href="#wa-g"/></svg>Comprar
+    <svg width="19" height="19" style="fill:currentColor;flex-shrink:0"><use href="#wa-g"/></svg>Comprar por WhatsApp
   </button>
 </div>
 
@@ -473,13 +478,13 @@ var WA = '526672067887';
 // ===== PRODUCT DATA =====
 var PRODUCTS = [
   {id:1,name:'Catálogos CMIC 2026',cat:'Catálogos CMIC',catSlug:'catalogos-cmic',
-   lead:'Paquete completo con los 6 catálogos CMIC más utilizados para presupuestar obra en México. Todo en un solo archivo, actualizado a 2026.',
+   lead:'Paquete completo con los 6 catálogos CMIC más utilizados para presupuestar obra en México. Todo en un solo paquete, actualizado a 2026.',
    price:599,old:999,fmt:'PDF · Excel',img:'img/catalogos-cmic-2026.png',badge:'Más vendido',
-   includes:['Catálogo de Vivienda 2026: cimentación, estructura, muros, acabados e instalaciones','Catálogo de Carreteras 2026: construcción y conservación vial','Catálogo de Costos Horarios de Maquinaria 2026: más de 35 tipos de equipo','Catálogo de Infraestructura Educativa 2026: construcción de escuelas','Catálogo del Sector Salud 2026: hospitales y clínicas','Catálogo de Cimentaciones Profundas 2026: pilotes, pilas y sistemas de fundación','Cada catálogo incluye mano de obra (factor de salario real, cuadrillas), materiales, básicos y maquinaria'],
+   includes:['Catálogo de Vivienda 2026: cimentación, estructura, muros, acabados e instalaciones','Catálogo de Carreteras 2026: construcción y conservación vial','Catálogo de Costos Horarios de Maquinaria 2026: más de 35 tipos de equipo','Catálogo de Infraestructura Educativa 2026: construcción de escuelas','Catálogo del Sector Salud 2026: hospitales y clínicas','Catálogo de Cimentaciones Profundas 2026: pilotes, pilas y otros sistemas','Cada catálogo incluye mano de obra (factor de salario real, cuadrillas), materiales, básicos y maquinaria'],
    desc:'<p>Los <strong>Catálogos CMIC 2026</strong> son documentos de consulta con precios unitarios a costo directo, elaborados por la Cámara Mexicana de la Industria de la Construcción (CMIC). Este paquete reúne los 6 catálogos más utilizados por ingenieros civiles y arquitectos para preparar propuestas en licitaciones y elaborar presupuestos base.</p><p>Cada catálogo incluye la metodología completa (mano de obra, materiales, básicos y maquinaria) y el análisis de precios unitarios específico de su especialidad: vivienda, carreteras, costos horarios, infraestructura educativa, sector salud y cimentaciones profundas. Son más de 2,500 páginas de contenido técnico en total.</p><p><strong>Qué debes saber antes de comprar:</strong> son catálogos de referencia e ilustrativos, no sustituyen la experiencia del constructor en la definición final de precios unitarios. Los costos son directos (sin indirectos, financiamiento ni utilidad) y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
    forWho:['Ingenieros civiles que elaboran presupuestos de obra','Arquitectos con proyectos de construcción o remodelación','Residentes de obra que necesitan validar costos','Contratistas que participan en licitaciones públicas'],
    forIcons:['i-user','i-doc','i-clock','i-chip'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Catálogos incluidos':'6','Entrega':'Inmediata','Compatibilidad':'PC, tablet, celular'},
+   specs:{Formato:'PDF · Excel','Año':'2026','Catálogos incluidos':'6','Entrega':'Por WhatsApp u otro medio','Compatibilidad':'PC, tablet, celular'},
    faq:[
      {q:'¿Puedo abrir el catálogo en mi celular?',a:'Sí, los catálogos en PDF los puedes abrir en cualquier celular, tablet o computadora sin necesidad de programas especiales. Solo necesitas un lector de PDF (Adobe, Xodo, etc.).'},
      {q:'¿Los precios están actualizados a 2026?',a:'Sí, todos los catálogos están actualizados a 2026 con los precios unitarios vigentes publicados por CMIC.'},
@@ -490,14 +495,14 @@ var PRODUCTS = [
   {id:2,name:'Costos Paramétricos de Obra (Varela)',cat:'Costos Paramétricos',catSlug:'costos-parametricos',
    lead:'Referencias de costos por m² para viviendas, departamentos, hoteles, naves industriales y más. Ideal para validar tus análisis de precios.',
    price:199,old:399,fmt:'PDF',img:'img/costos-parametricos.png',
-   includes:['Casas: 7 categorías SHF, desde mínima hasta residencial-plus','Departamentos: 6 categorías, desde económico hasta residencial plus','Hoteles: de 1-2 estrellas hasta gran turismo','Oficinas, comercios, escuelas y hospitales','Bodegas y naves industriales','Urbanización y ensambles por partida (cimentación, estructura, instalaciones, acabados)'],
-   desc:'<p>Los <strong>Costos Paramétricos de Obra (Varela)</strong> son una referencia de costos por metro cuadrado de construcción, elaborada con la metodología de la Sociedad Hipotecaria Federal (SHF). Incluye más de 60 modelos de construcción divididos en casas, departamentos, hoteles, oficinas, comercios, escuelas, hospitales, bodegas-naves y urbanización, cada uno en distintas categorías (desde mínima hasta residencial-plus).</p><p>Además de los presupuestos resumen y detallados por modelo, incluye un capítulo de ensambles con el costo por partida (cimentación, estructura, cubierta, instalaciones, acabados, etc.), útil para armar presupuestos personalizados combinando componentes.</p><p><strong>Qué debes saber antes de comprar:</strong> es una referencia paramétrica para estimaciones rápidas y validación de presupuestos, no sustituye un análisis de precios unitarios detallado para el presupuesto final de tu obra. Los costos no incluyen utilidad del promotor ni gastos financieros.</p>',
+   includes:['Casas: 7 categorías SHF, desde mínima hasta residencial plus','Departamentos: 6 categorías, desde económico hasta residencial plus','Hoteles: de 1-2 estrellas hasta gran turismo','Oficinas, comercios, escuelas y hospitales','Bodegas y naves industriales','Urbanización y ensambles por partida (cimentación, estructura, instalaciones, acabados)'],
+   desc:'<p>Los <strong>Costos Paramétricos de Obra (Varela)</strong> son una referencia de costos por metro cuadrado de construcción, elaborada con la metodología de la Sociedad Hipotecaria Federal (SHF). Incluye más de 60 modelos de construcción divididos en casas, departamentos, hoteles, oficinas, comercios, escuelas, hospitales, bodegas-naves y urbanización, cada uno en distintas categorías (desde mínima hasta residencial plus).</p><p>Además de los presupuestos resumen y detallados por modelo, incluye un capítulo de ensambles con el costo por partida (cimentación, estructura, cubierta, instalaciones, acabados, etc.), útil para armar presupuestos personalizados combinando componentes.</p><p><strong>Qué debes saber antes de comprar:</strong> es una referencia paramétrica para estimaciones rápidas y validación de presupuestos, no sustituye un análisis de precios unitarios detallado para el presupuesto final de tu obra. Los costos no incluyen utilidad del promotor ni gastos financieros.</p>',
    forWho:['Ingenieros que necesitan una estimación rápida de costo','Arquitectos en etapa de anteproyecto','Desarrolladores inmobiliarios','Valuadores y peritos'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF','Metodología':'Varela','Tipos de obra:':'12+','Entrega':'Inmediata','Compatibilidad':'PC, tablet, celular'},
+   specs:{Formato:'PDF','Metodología':'Varela','Edición':'Enero de 2025','Tipos de obra':'12+','Entrega':'Por WhatsApp u otro medio','Compatibilidad':'PC, tablet, celular'},
    faq:[
      {q:'¿Qué diferencia hay con los catálogos CMIC?',a:'Los catálogos CMIC son análisis de precios unitarios por concepto. Los costos paramétricos son referencias globales por m² para una estimación rápida al inicio del proyecto.'},
-     {q:'¿Los precios están actualizados?',a:'Sí, las referencias están actualizadas y son un punto de partida confiable para presupuestar.'}
+     {q:'¿Los precios están actualizados?',a:'Son de la edición de enero de 2025. Úsalos como punto de partida y actualízalos a la fecha y zona de tu obra.'}
    ],
    related:[1,10,3,9]
   },
@@ -508,7 +513,7 @@ var PRODUCTS = [
    desc:'<p>El <strong>Formato de Estimación de Obra</strong> es una plantilla profesional en Excel que contiene todos los módulos necesarios para elaborar una estimación de obra completa, ya sea para obra pública o privada.</p><p>Olvídate de armar tus formatos desde cero cada vez. Con esta plantilla tendrás todo ordenado y listo para llenar desde el primer día.</p>',
    forWho:['Residentes de obra que elaboran estimaciones','Ingenieros que facturan obra pública','Contratistas que necesitan formatos ordenados','Supervisores de obra'],
    forIcons:['i-user','i-doc','i-clock','i-chip'],
-   specs:{Formato:'Excel (.xlsx)','Módulos':'6','Compatible con':'Office, LibreOffice','Entrega':'Inmediata'},
+   specs:{Formato:'Excel (.xlsx)','Módulos':'6','Compatible con':'Office, LibreOffice','Entrega':'Por WhatsApp u otro medio'},
    faq:[
      {q:'¿Necesito una versión específica de Excel?',a:'Funciona con Excel 2010 o superior, y también con Google Sheets y LibreOffice Calc.'},
      {q:'¿Puedo modificar el formato?',a:'Sí, el archivo es editable y puedes adaptarlo a las necesidades de tu obra.'}
@@ -522,18 +527,18 @@ var PRODUCTS = [
    desc:'<p>El <strong>Catálogo CMIC de Vivienda 2026</strong> es un documento de consulta con precios unitarios a costo directo para la construcción de vivienda unifamiliar y multifamiliar en México. Sirve como guía para preparar propuestas en licitaciones y como referencia para presupuestos base.</p><p>Incluye la metodología completa de mano de obra, materiales y maquinaria, además del análisis de los conceptos de obra más comunes en vivienda: cimentación, estructura, muros, acabados e instalaciones.</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor. Los costos son directos y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
    forWho:['Ingenieros que presupuestan vivienda','Constructores de vivienda residencial','Desarrolladores inmobiliarios','Arquitectos con proyectos de vivienda'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Es el catálogo oficial de CMIC?',a:'Sí, es el catálogo oficial publicado por la Cámara Mexicana de la Industria de la Construcción.'}],
    related:[1,5,6,7]
   },
   {id:5,name:'Catálogo Costos Horarios 2026',cat:'Catálogos CMIC',catSlug:'catalogos-cmic',
-   lead:'Precios horarios de maquinaria y equipo de construcción. Datos oficiales CMIC actualizados a 2026.',
+   lead:'Costos horarios de maquinaria y equipo de construcción. Datos oficiales CMIC actualizados a 2026.',
    price:199,old:249,fmt:'PDF · Excel',img:'img/catalogo-cmic-costos-horarios-maquinaria-2026.png',
    includes:['Mano de obra: factor de salario real y tabulador integrado','Materiales','Costos horarios de más de 35 tipos de maquinaria: tractores, excavadoras, cargadores, grúas, plantas de asfalto y concreto, equipo de cimentaciones profundas, drones y equipo topográfico','Metodología de cálculo: horas efectivas, tasa de interés y equipo en espera','Más de 200 páginas de contenido técnico'],
    desc:'<p>El <strong>Catálogo CMIC de Costos Horarios de Maquinaria 2026</strong> es un documento de consulta con los costos por hora de operación de la maquinaria y equipo más utilizado en construcción en México. Sirve como guía para preparar propuestas en licitaciones y como referencia para presupuestos base.</p><p>Es indispensable para elaborar cualquier análisis de precio unitario que involucre maquinaria: movimiento de tierras, compactación, cimentaciones, pavimentación y más. Incluye desde tractores y excavadoras hasta equipo especializado como drones y equipo topográfico.</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor. Los costos son directos y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
    forWho:['Ingenieros que elaboran APU con maquinaria','Contratistas de obra civil','Concursantes de licitaciones públicas','Supervisores de obra'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Incluye todos los tipos de maquinaria?',a:'Incluye la maquinaria más utilizada en construcción en México: excavadoras, compactadoras, grúas, mezcladoras, y más.'}],
    related:[1,4,6,8]
   },
@@ -542,21 +547,21 @@ var PRODUCTS = [
    price:199,old:249,fmt:'PDF · Excel',img:'img/catalogo-cmic-carreteras-2026.png',
    includes:['Mano de obra: factor de salario real, cuadrillas y tabuladores','Materiales y básicos (más de 100 análisis)','Maquinaria y equipo: costos horarios completos','Construcción de carreteras: terracerías, estructuras, drenaje, pavimentos, túneles y señalamientos','Conservación: rutinaria, periódica y reconstrucción','Más de 750 páginas de contenido técnico'],
    desc:'<p>El <strong>Catálogo CMIC de Carreteras 2026</strong> es un documento de consulta con precios unitarios a costo directo para la construcción y conservación de carreteras en México. Es el catálogo de referencia que usan las empresas constructoras para preparar propuestas en licitaciones de obra pública, y que usan las dependencias para elaborar sus presupuestos base.</p><p>Incluye la metodología completa: desde el cálculo de mano de obra y materiales, hasta el análisis detallado de conceptos de construcción y conservación vial, con costos evaluados como referencia de la Ciudad de México.</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor en la definición final de precios unitarios. Los costos son directos (sin indirectos, financiamiento ni utilidad) y pueden variar según la región, tamaño y condiciones particulares de tu obra — se recomienda ajustar las matrices a tu zona geográfica.</p>',
-   forWho:['Ingenieros de vías terrestres','Empresas constructoras de carreteras','Concursantes de licitaciones SCT','Supervisores de obra carretera'],
+   forWho:['Ingenieros de vías terrestres','Empresas constructoras de carreteras','Concursantes de licitaciones de carreteras','Supervisores de obra carretera'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
-   faq:[{q:'¿Es válido para licitaciones SCT?',a:'Sí, es el catálogo oficial CMIC que se toma como referencia en licitaciones de obra carretera en México.'}],
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
+   faq:[{q:'¿Me sirve para licitaciones de la SICT?',a:'Sí, como referencia para preparar y revisar tus precios. No sustituye los análisis propios que debes presentar en tu propuesta.'}],
    related:[1,5,7,8]
   },
   {id:7,name:'Catálogo Infraestructura Educativa 2026',cat:'Catálogos CMIC',catSlug:'catalogos-cmic',
    lead:'Catálogo CMIC para proyectos de infraestructura educativa: aulas, laboratorios, canchas y espacios escolares. Actualizado 2026.',
    price:199,old:249,fmt:'PDF · Excel',img:'img/catalogo-cmic-infraestructura-educativa-2026.png',
    includes:['Mano de obra: factor de salario real, cuadrillas y tabuladores','Materiales y básicos','Maquinaria y equipo: costos horarios completos','Construcción de escuelas: análisis de precios unitarios a costo directo','Infraestructura física educativa complementaria','Más de 450 páginas de contenido técnico'],
-   desc:'<p>El <strong>Catálogo CMIC de Infraestructura Educativa 2026</strong> es un documento de consulta con precios unitarios a costo directo para la construcción de espacios educativos en México. Sirve como guía para preparar propuestas en licitaciones de obra pública educativa y como referencia para presupuestos base.</p><p>Incluye la metodología completa de mano de obra, materiales y maquinaria, el análisis de conceptos para construcción de escuelas, y el análisis de infraestructura física educativa complementaria (compatible con lineamientos INIFED/CAPFCE).</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor. Los costos son directos y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
-   forWho:['Ingenieros que construyen escuelas','Contratistas de obra gubernamental educativa','Proyectistas de CAPFCE/INIFED','Arquitectos con proyectos educativos'],
+   desc:'<p>El <strong>Catálogo CMIC de Infraestructura Educativa 2026</strong> es un documento de consulta con precios unitarios a costo directo para la construcción de espacios educativos en México. Sirve como guía para preparar propuestas en licitaciones de obra pública educativa y como referencia para presupuestos base.</p><p>Incluye la metodología completa de mano de obra, materiales y maquinaria, el análisis de conceptos para construcción de escuelas, y el análisis de infraestructura física educativa complementaria (con base en los lineamientos del INIFED, antes CAPFCE).</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor. Los costos son directos y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
+   forWho:['Ingenieros que construyen escuelas','Contratistas de obra gubernamental educativa','Proyectistas de infraestructura educativa','Arquitectos con proyectos educativos'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
-   faq:[{q:'¿Es compatible con proyectos INIFED?',a:'Sí, es el catálogo de referencia oficial CMIC para infraestructura educativa, compatible con los lineamientos de INIFED y CAPFCE.'}],
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
+   faq:[{q:'¿Es compatible con proyectos INIFED?',a:'Sirve como referencia de costos para ese tipo de proyectos. Revisa siempre las especificaciones que pida tu convocante.'}],
    related:[1,4,6,8]
   },
   {id:8,name:'Catálogo Sector Salud 2026',cat:'Catálogos CMIC',catSlug:'catalogos-cmic',
@@ -566,8 +571,8 @@ var PRODUCTS = [
    desc:'<p>El <strong>Catálogo CMIC del Sector Salud 2026</strong> es un documento de consulta con precios unitarios a costo directo para la construcción de hospitales, clínicas y centros de salud en México. Sirve como guía para preparar propuestas en licitaciones de infraestructura de salud (IMSS/ISSSTE) y como referencia para presupuestos base.</p><p>Incluye la metodología completa de mano de obra, materiales y maquinaria, además del análisis de los conceptos de trabajo específicos del sector salud.</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor. Los costos son directos y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
    forWho:['Ingenieros que construyen hospitales y clínicas','Contratistas de obra para IMSS/ISSSTE','Proyectistas de infraestructura médica','Arquitectos con proyectos hospitalarios'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
-   faq:[{q:'¿Es válido para licitaciones IMSS e ISSSTE?',a:'Sí, es el catálogo de referencia oficial CMIC que se utiliza en licitaciones de infraestructura de salud.'}],
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
+   faq:[{q:'¿Me sirve para licitaciones del IMSS o el ISSSTE?',a:'Sí, como referencia para preparar y revisar tus precios. No sustituye los análisis propios que debes presentar en tu propuesta.'}],
    related:[1,7,5,4]
   },
   {id:9,name:'Formatos Control de Estimaciones',cat:'Plantillas y Formatos',catSlug:'plantillas-formatos',
@@ -577,18 +582,18 @@ var PRODUCTS = [
    desc:'<p>Los <strong>Formatos de Control de Estimaciones</strong> son un conjunto de plantillas Excel diseñadas para llevar el control administrativo y financiero de las estimaciones de obra de manera ordenada y profesional.</p><p>Ideales para obra pública y privada, te permiten controlar el avance físico y financiero de tu proyecto sin perder tiempo diseñando formatos desde cero.</p>',
    forWho:['Residentes y superintendentes de obra','Gerentes de proyectos','Ingenieros administradores de contrato','Oficinas de obras públicas'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'Excel (.xlsx)','Formatos incluidos':'6','Compatible con':'Office, LibreOffice','Entrega':'Inmediata'},
+   specs:{Formato:'Excel (.xlsx)','Formatos incluidos':'6','Compatible con':'Office, LibreOffice','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Puedo adaptar los formatos a mi empresa?',a:'Sí, todas las plantillas son editables y puedes agregar tu logo, nombre de empresa y adaptar los campos a tu proceso.'}],
    related:[3,1,2,10]
   },
   {id:10,name:'Costos Paramétricos de Obra (IMIC)',cat:'Costos Paramétricos',catSlug:'costos-parametricos',
    lead:'Costos paramétricos del Instituto Mexicano de Ingeniería de Costos. Referencia complementaria para validar tus análisis de precios.',
    price:199,old:399,fmt:'PDF',img:'img/costos-parametricos-imic-2025.png',
-   includes:['Vivienda: unifamiliares, duplex, townhouse y multifamiliares en edificio (más de 40 modelos)','Oficinas, hoteles, comercios y centros comerciales','Naves industriales, bodegas y estacionamientos','Clínicas, hospitales y escuelas','Albercas, instalaciones deportivas, parques y jardines','Bardas, cisternas y urbanización','Ensamblados de costos por partida e índices y factores regionales'],
-   desc:'<p>Los <strong>Costos Paramétricos IMIC</strong> son una referencia de valores de construcción por metro cuadrado, elaborada para arquitectos, ingenieros, valuadores, corredores de bienes inmuebles e inversionistas. Su objetivo es proporcionar los parámetros necesarios para estimar el valor físico aproximado de una edificación de forma sencilla y rápida.</p><p>Incluye más de 700 páginas con tabuladores de costos por m² organizados en 16 secciones: desde vivienda (con más de 40 modelos entre unifamiliares, duplex, townhouse y multifamiliares) hasta oficinas, hoteles, comercios, naves industriales, hospitales, escuelas, instalaciones deportivas, urbanización y ensamblados de costos por partida.</p><p><strong>Qué debes saber antes de comprar:</strong> es una referencia paramétrica para estimaciones rápidas y validación de presupuestos, diseñada para complementar (no sustituir) un análisis de precios unitarios detallado.</p>',
+   includes:['Vivienda: unifamiliares, dúplex, townhouse y multifamiliares en edificio (más de 40 modelos)','Oficinas, hoteles, comercios y centros comerciales','Naves industriales, bodegas y estacionamientos','Clínicas, hospitales y escuelas','Albercas, instalaciones deportivas, parques y jardines','Bardas, cisternas y urbanización','Ensamblados de costos por partida e índices y factores regionales'],
+   desc:'<p>Los <strong>Costos Paramétricos IMIC</strong> son una referencia de valores de construcción por metro cuadrado, elaborada para arquitectos, ingenieros, valuadores, corredores de bienes inmuebles e inversionistas. Su objetivo es proporcionar los parámetros necesarios para estimar el valor físico aproximado de una edificación de forma sencilla y rápida.</p><p>Incluye más de 700 páginas con tabuladores de costos por m² organizados en 16 secciones: desde vivienda (con más de 40 modelos entre unifamiliares, dúplex, townhouse y multifamiliares) hasta oficinas, hoteles, comercios, naves industriales, hospitales, escuelas, instalaciones deportivas, urbanización y ensamblados de costos por partida.</p><p><strong>Qué debes saber antes de comprar:</strong> es una referencia paramétrica para estimaciones rápidas y validación de presupuestos, diseñada para complementar (no sustituir) un análisis de precios unitarios detallado.</p>',
    forWho:['Ingenieros que validan análisis de costos','Valuadores y peritos','Proyectistas en etapa de anteproyecto','Administradores de proyectos'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF','Instituto':'IMIC','Año':'2025','Entrega':'Inmediata'},
+   specs:{Formato:'PDF','Instituto':'IMIC','Año':'2025','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Qué diferencia hay con los paramétricos Varela?',a:'Los IMIC son publicados por el Instituto Mexicano de Ingeniería de Costos, mientras que los Varela siguen la metodología del Ing. Varela. Ambos son referencias complementarias útiles.'}],
    related:[2,1,15,16]
   },
@@ -599,7 +604,7 @@ var PRODUCTS = [
    desc:'<p>El <strong>Curso de Estimaciones de Obra</strong> te enseña de manera práctica y paso a paso cómo elaborar una estimación de obra completa: desde los números generadores hasta el cuerpo de estimación y el estado de cuenta.</p><p>Aprenderás con ejercicios reales y formatos profesionales que podrás usar de inmediato en tus proyectos.</p>',
    forWho:['Ingenieros que quieren dominar las estimaciones','Residentes de obra que elaboran estimaciones por primera vez','Recién egresados que buscan herramientas prácticas','Profesionistas que quieren mejorar sus habilidades'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'Video online','Duración':'Acceso permanente','Material':'Descargable incluido','Entrega':'Acceso inmediato'},
+   specs:{Formato:'Video online','Acceso':'Permanente','Material':'Descargable incluido','Entrega':'Acceso en línea'},
    faq:[{q:'¿Por cuánto tiempo tengo acceso?',a:'El acceso es permanente. Una vez que compras el curso, tienes acceso de por vida al material.'}],
    related:[3,9,1,2]
   },
@@ -610,7 +615,7 @@ var PRODUCTS = [
    desc:'<p><strong>OPUS 2010</strong> es el software líder en México para el análisis de precios unitarios y la elaboración de presupuestos de obra. Con este producto recibes el instalador y la licencia para usarlo en tu computadora.</p>',
    forWho:['Ingenieros que usan OPUS para presupuestos','Empresas constructoras','Estimadores de obra','Residentes de obra'],
    forIcons:['i-user','i-chip','i-doc','i-clock'],
-   specs:{Formato:'Software instalable','Versión':'2010','Sistema':'Windows','Entrega':'Inmediata'},
+   specs:{Formato:'Software instalable','Versión':'2010','Sistema':'Windows','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿En qué sistema operativo funciona?',a:'OPUS 2010 funciona en Windows. Te recomendamos Windows 7 o superior para una instalación sin problemas.'}],
    related:[13,1,3,9]
   },
@@ -621,7 +626,7 @@ var PRODUCTS = [
    desc:'<p><strong>Nitro PRO</strong> es un editor profesional de PDF que te permite editar texto, agregar comentarios, fusionar documentos, convertir a Word/Excel y mucho más. Ideal para trabajar con catálogos CMIC, memorias descriptivas y documentos de licitación.</p>',
    forWho:['Ingenieros que trabajan con PDFs','Arquitectos que editan planos y memorias','Oficinas de proyectos','Cualquier profesional que maneja documentos'],
    forIcons:['i-user','i-chip','i-doc','i-clock'],
-   specs:{Formato:'Software instalable','Sistema':'Windows','Entrega':'Inmediata'},
+   specs:{Formato:'Software instalable','Sistema':'Windows','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Puedo editar los catálogos CMIC en PDF con Nitro PRO?',a:'Sí, Nitro PRO te permite editar texto, agregar comentarios y anotaciones en cualquier PDF.'}],
    related:[12,1,3,9]
   },
@@ -632,8 +637,8 @@ var PRODUCTS = [
    desc:'<p>El <strong>Catálogo CMIC de Cimentaciones Profundas 2026</strong> es un documento de consulta con precios unitarios a costo directo para la ejecución de cimentaciones profundas en México. Sirve como guía para preparar propuestas en licitaciones de obra pública y como referencia para elaborar presupuestos base.</p><p>Incluye la metodología completa de mano de obra, materiales y maquinaria, el análisis de los conceptos de trabajo de cimentaciones profundas, y ejemplos prácticos de aplicación del catálogo.</p><p><strong>Qué debes saber antes de comprar:</strong> es un catálogo de referencia e ilustrativo, no sustituye la experiencia del constructor en la definición final de precios unitarios. Los costos son directos (sin indirectos, financiamiento ni utilidad) y están evaluados como referencia de la Ciudad de México — se recomienda ajustarlos a la zona geográfica de tu obra.</p>',
    forWho:['Ingenieros geotécnicos','Contratistas de cimentaciones especiales','Diseñadores estructurales','Concursantes de licitaciones con cimentaciones profundas'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Inmediata'},
-   faq:[{q:'¿Incluye pilotes preexcavados y hincados?',a:'Sí, incluye los análisis de precios para los principales sistemas de cimentación profunda utilizados en México.'}],
+   specs:{Formato:'PDF · Excel','Año':'2026','Editorial':'CMIC','Entrega':'Por WhatsApp u otro medio'},
+   faq:[{q:'¿Incluye pilotes preexcavados e hincados?',a:'Sí, incluye los análisis de precios para los principales sistemas de cimentación profunda utilizados en México.'}],
    related:[1,5,4,6]
   },
   {id:15,name:'Costos Paramétricos BIMSA 2025',cat:'Costos Paramétricos',catSlug:'costos-parametricos',
@@ -643,7 +648,7 @@ var PRODUCTS = [
    desc:'<p>Los <strong>Costos Paramétricos BIMSA 2025</strong> son la referencia de costo de construcción por m² más utilizada por valuadores en México, elaborada con la base de precios de Bimsa (materiales, mano de obra y maquinaria).</p><p>A diferencia de un catálogo de precios unitarios tradicional, este documento te da el <strong>costo por m² ya integrado</strong> para el tipo de inmueble que necesites: casa habitación, departamentos, oficinas, escuelas, hospitales, hoteles, comercios, industria y más — sin tener que armar el presupuesto concepto por concepto.</p><p>Incluye también los <strong>Conceptos Valuador</strong>, que te permiten sustituir o ajustar componentes específicos (como el tipo de losa o cimentación) para acercar el costo paramétrico a las condiciones reales de tu proyecto.</p>',
    forWho:['Valuadores y peritos inmobiliarios','Ingenieros que necesitan una segunda referencia','Instituciones financieras y bancarias','Proyectistas en etapa conceptual'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF','Empresa':'BIMSA','Año':'2025','Entrega':'Inmediata'},
+   specs:{Formato:'PDF','Empresa':'BIMSA','Año':'2025','Entrega':'Por WhatsApp u otro medio'},
    faq:[{q:'¿Se usa en avalúos bancarios?',a:'Sí, los paramétricos BIMSA son una referencia reconocida en la industria de la valuación inmobiliaria en México.'},{q:'¿Qué tipos de inmueble incluye?',a:'Casa habitación, edificios de departamentos, oficinas, escuelas, clínicas, hospitales, hoteles, servicios, deportes, comercios, recreativo, industria, accesorias, lotificación, circulaciones y redes de servicio.'}],
    related:[2,10,16,1]
   },
@@ -651,11 +656,11 @@ var PRODUCTS = [
    lead:'Tabulador de precios unitarios del Instituto Mexicano de Ingeniería de Costos. Valida tus análisis con una referencia de autoridad.',
    price:199,old:299,fmt:'PDF',img:'img/tabulador-precios-unitarios-imic-2025.png',
    includes:['Lista de precios de más de 200 categorías de materiales','Cuadrillas de trabajo y rendimientos','Tabulador de precios unitarios (obra civil completa)','Costos horarios de maquinaria y equipo','Estudio de salarios de mercado y salario real','Índices, factores y notas de actualización mensual'],
-   desc:'<p>El <strong>Tabulador de Precios Unitarios IMIC 2025</strong> es el Catálogo Nacional de Costos que reúne, en un solo documento, la lista de precios de materiales, cuadrillas de trabajo y el tabulador de precios unitarios para prácticamente todos los conceptos de una obra: cimentación, estructura, albañilería, acabados, instalaciones, urbanización, obra industrial y cimentaciones profundas.</p><p>Incluye además el estudio de salarios de mercado, el factor de salario real y las notas de actualización de precios (inflación, tipo de cambio, IVA e ISN), lo que te permite validar si tus análisis de precios unitarios están dentro del rango real del mercado y detectar sobre o sub-presupuestación antes de presentar tu propuesta.</p>',
+   desc:'<p>El <strong>Tabulador de Precios Unitarios IMIC 2025</strong> es el Catálogo Nacional de Costos que reúne, en un solo documento, la lista de precios de materiales, cuadrillas de trabajo y el tabulador de precios unitarios para prácticamente todos los conceptos de una obra: cimentación, estructura, albañilería, acabados, instalaciones, urbanización, obra industrial y cimentaciones profundas.</p><p>Incluye además el estudio de salarios de mercado, el factor de salario real y las notas de actualización de precios (inflación, tipo de cambio, IVA e ISN), lo que te permite validar si tus análisis de precios unitarios están dentro del rango real del mercado y detectar si estás presupuestando de más o de menos antes de presentar tu propuesta.</p>',
    forWho:['Ingenieros que validan sus APU','Estimadores de obra','Supervisores de proyectos','Auditores de costos de construcción'],
    forIcons:['i-user','i-doc','i-chip','i-clock'],
-   specs:{Formato:'PDF','Instituto':'IMIC','Año':'2025','Entrega':'Inmediata'},
-   faq:[{q:'¿Se puede usar junto con los catálogos CMIC?',a:'Absolutamente. El IMIC es el complemento ideal a los catálogos CMIC: mientras el CMIC da los APU oficiales por sector, el IMIC te da una segunda referencia independiente para validar.'},{q:'¿Qué tan detallado es el listado de precios de materiales?',a:'Muy detallado: incluye más de 200 categorías de materiales (aceros, concretos, eléctrico, plomería, acabados, herrería y más) con precio de lista y precio más bajo viable.'}],
+   specs:{Formato:'PDF','Instituto':'IMIC','Año':'2025','Entrega':'Por WhatsApp u otro medio'},
+   faq:[{q:'¿Se puede usar junto con los catálogos CMIC?',a:'Absolutamente. El IMIC es el complemento ideal a los catálogos CMIC: mientras el CMIC te da los precios unitarios de referencia por sector, el IMIC te da una segunda referencia independiente para validar.'},{q:'¿Qué tan detallado es el listado de precios de materiales?',a:'Muy detallado: incluye más de 200 categorías de materiales (aceros, concretos, eléctrico, plomería, acabados, herrería y más) con precio de lista y precio más bajo viable.'}],
    related:[10,15,2,1]
   }
 ];
@@ -681,8 +686,7 @@ var schema = {
   "description": p.lead,
   "image": p.img ? 'https://controlobra.mx/' + p.img : '',
   "brand":{"@type":"Brand","name":"ControlObra"},
-  "offers":{"@type":"Offer","price":p.price,"priceCurrency":"MXN","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"ControlObra"}},
-  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"127"}
+  "offers":{"@type":"Offer","price":p.price,"priceCurrency":"MXN","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"ControlObra"}}
 };
 document.getElementById('schema-product').textContent = JSON.stringify(schema);
 
@@ -809,7 +813,6 @@ window.toggleFaq = function(btn){
   panel.style.maxHeight = expanded ? '0' : panel.scrollHeight + 'px';
 };
 
-// ===== STICKY BAR — mostrar solo cuando el CTA principal no es visible =====
 // ===== CART DRAWER =====
 function renderCartDrawer(){
   var el = document.getElementById('cartItems');
@@ -872,5 +875,6 @@ if(window !== window.top){
 
 })();
 </script>
+<script src="medicion.js" defer></script>
 </body>
 </html>
